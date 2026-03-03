@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Кейс • Побудова відділу продажів та скриптів</title>
+  <style>
+    :root {
+      --bg: #0f1217;
+      --card-bg: #161b22;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent: #f97316;
+      --accent-dark: #ea580c;
+      --border: #2d3748;
+      --highlight: #1e293b;
+    }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      margin: 0;
+      padding: 30px 20px;
+    }
+    .container {
+      background: var(--card-bg);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      max-width: 1100px;
+      margin: 0 auto;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
+    header {
+      background: linear-gradient(135deg, #1e293b, #111827);
+      padding: 70px 40px 50px;
+      text-align: center;
+      border-bottom: 4px solid var(--accent);
+    }
+    h1 {
+      margin: 0;
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      background: linear-gradient(90deg, #f97316, #fb923c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      font-size: 1.35rem;
+      color: var(--text-muted);
+      margin-top: 14px;
+    }
+    .content {
+      padding: 40px;
+    }
+    h2 {
+      color: var(--accent);
+      font-size: 2rem;
+      margin: 2.2em 0 1em;
+      position: relative;
+      padding-left: 0;
+    }
+    h2::before {
+      content: "→";
+      color: var(--accent);
+      margin-right: 12px;
+      font-weight: bold;
+    }
+    h3 {
+      color: #f3f4f6;
+      font-size: 1.6rem;
+      margin: 2em 0 1em;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 24px;
+      margin: 2em 0;
+    }
+    .card {
+      background: var(--highlight);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+      transition: all 0.25s;
+    }
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(249,115,22,0.15);
+    }
+    ul {
+      padding-left: 1.4em;
+      margin: 1em 0;
+    }
+    li {
+      margin: 0.6em 0;
+    }
+    .highlight {
+      background: #1e293b;
+      border-left: 5px solid var(--accent);
+      padding: 22px;
+      border-radius: 10px;
+      margin: 1.8em 0;
+      font-weight: 500;
+    }
+    .script {
+      background: #0d1117;
+      color: #c9d1d9;
+      padding: 22px;
+      border-radius: 10px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      white-space: pre-wrap;
+      margin: 1.4em 0;
+      border: 1px solid #30363d;
+      line-height: 1.55;
+    }
+    .script .role { 
+      color: var(--accent); 
+      font-weight: bold; 
+    }
+    .results {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin: 2.5em 0;
+    }
+    .metric {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 24px 30px;
+      text-align: center;
+      flex: 1;
+      min-width: 200px;
+      transition: all 0.2s;
+    }
+    .metric:hover {
+      border-color: var(--accent);
+    }
+    .metric strong {
+      display: block;
+      font-size: 2.8rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+    footer {
+      background: #0d1117;
+      text-align: center;
+      padding: 30px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 768px) {
+      header { padding: 50px 25px 35px; }
+      h1 { font-size: 2.3rem; }
+      .content { padding: 30px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <h1>Побудова відділу продажів<br>+ скрипти для інтернет-магазину</h1>
+    <div class="subtitle">Від хаотичних чатів → +42% до виручки за 7 місяців</div>
+  </header>
+
+  <div class="content">
+
+    <h2>Ситуація на старті (березень 2025)</h2>
+    <p>Інтернет-магазин товарів для дому та саду</p>
+    <ul>
+      <li>Середній чек ≈ 1 850 грн</li>
+      <li>Виручка ≈ 4,2 млн грн / міс</li>
+      <li>3 оператори + власник</li>
+      <li>Відповідь у чаті > 12 хв</li>
+      <li>Конверсія консультація → замовлення ≈ 19%</li>
+      <li>Up-sell / cross-sell майже 0%</li>
+      <li>Плинність операторів ≈ 9 людей за рік</li>
+    </ul>
+
+    <h2>Що зробили за 7 місяців</h2>
+    <div class="grid-2">
+
+      <div class="card">
+        <h3>1. Чітка структура відділу</h3>
+        <ul>
+          <li>2 × Кваліфікація / Перший контакт</li>
+          <li>3 × Закриття + up-sell</li>
+          <li>1 × Старший оператор / контроль якості</li>
+          <li>0.5 ставки — Повернення / Retention</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>2. Воронка та KPI</h3>
+        <ul>
+          <li>Час першої відповіді → ≤ 55 с</li>
+          <li>Конверсія → 38–43%</li>
+          <li>Середній чек +24%</li>
+          <li>Up-sell / cross-sell у ≥ 42% діалогів</li>
+          <li>NPS після покупки ≥ 78</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>3. Система скриптів (7 основних гілок)</h3>
+        <ul>
+          <li>Перше привітання + потреби</li>
+          <li>Робота з "дорого"</li>
+          <li>Порівняння з конкурентами</li>
+          <li>Комплектація + up-sell</li>
+          <li>Закриття на передоплату</li>
+          <li>Повернення "подумаю"</li>
+          <li>Обробка відмов / негативу</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>4. Навчання + контроль</h3>
+        <ul>
+          <li>База знань + 22 коротких відео</li>
+          <li>Щоденний контроль 8–12 діалогів</li>
+          <li>Щотижневий розбір кейсів</li>
+          <li>Гейміфікація: бонуси 4 500–12 000 грн топ-3</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <h2>Приклади скриптів (2026)</h2>
+
+    <div class="highlight">
+      <strong>Скрипт • Перше повідомлення в чат</strong>
+    </div>
+    <div class="script">
+<span class="role">Оператор:</span> Добрий день! 🔥 [Назва магазину] на зв’язку
+Яка річ зачепила? Кидай фото / артикул або розкажи, що саме шукаєш і в яку суму хочеш влізти — підберемо топові варіанти ✨
+    </div>
+
+    <div class="highlight">
+      <strong>Скрипт • "Дорого"</strong>
+    </div>
+    <div class="script">
+<span class="role">Клієнт:</span> Дорого якось…
+
+<span class="role">Оператор:</span> Розумію, ціна одразу кидається в очі 😏
+Давай чесно: якщо річ прослужить 8–10 років, виглядатиме круто і через 3 роки, а ми ще й зберемо + доставимо за 1–2 дні — готова заплатити цю суму?
+
+Якщо так — зараз покажу, чому саме ця модель б’є дешеві аналоги по всіх пунктах.
+Якщо ні — спускаємось на 25–35% нижче, але все одно краще за АЛЛО/Епіцентр.
+Що для тебе важливіше: якість на роки чи економія прямо зараз?
+    </div>
+
+    <h2>Результати за 7 місяців</h2>
+    <div class="results">
+      <div class="metric">
+        <strong>+42%</strong>
+        <span>Виручка</span>
+      </div>
+      <div class="metric">
+        <strong>+31%</strong>
+        <span>Середній чек</span>
+      </div>
+      <div class="metric">
+        <strong>19 → 41%</strong>
+        <span>Конверсія</span>
+      </div>
+      <div class="metric">
+        <strong>4 → 1,1%</strong>
+        <span>Плинність</span>
+      </div>
+    </div>
+
+    <h2>Висновок</h2>
+    <p style="font-size:1.4rem; font-weight:700; color:var(--accent); text-align:center; margin:2.5em 0; padding:0 20px;">
+      Чітка структура + живі скрипти + щоденний контроль = стабільне зростання навіть у сезонному бізнесі
+    </p>
+
+  </div>
+
+  <footer>
+   
+  </footer>
+
+</div>
+
+</body>
+</html>
